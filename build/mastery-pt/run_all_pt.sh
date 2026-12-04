@@ -1,7 +1,7 @@
 #!/bin/bash
 # Full European Portuguese deck build: base generation + vós-drop + assemble,
 # then vocab top-up and slang expansion to match the Mexican card counts.
-cd /Users/jonathanluis/Desktop/agora/build/mastery-pt || exit 1
+cd "$(dirname "$0")" || exit 1
 mkdir -p dist
 echo "=== BUILD START $(date '+%F %T %Z') ==="
 python3 run_portugal.py     || { echo "run_portugal FAILED"; exit 1; }

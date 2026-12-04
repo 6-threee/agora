@@ -24,7 +24,7 @@ User's request: $ARGUMENTS
   - `profile.md`: level, goals, preferences (e.g. "text only"), the variety they want (e.g. Mexican Spanish).
   - `log.md`: one entry per session (format below).
   - `words.md`: new words, one per line: `word | meaning | first seen | status`.
-- These three files are the ONLY files you write. Never edit Claude Code settings or anything outside `~/.agora/tutor/`.
+- These three files are the ONLY files you write (plus the one `miss.mjs` call in the wrap-up, which updates the flashcard progress). Never edit Claude Code settings or anything outside `~/.agora/tutor/`.
 
 ## First session (no profile yet), or "level test"
 
@@ -72,6 +72,7 @@ User's request: $ARGUMENTS
 6. Add new words to `words.md`.
 7. Send the missed words to their flashcards so the spinner drills them. Pass the dictionary form with its accents (missed "tengo" → "tener"; missed "sí" → "sí", not "si"):
    `bun "$HOME/.agora/runtime/miss.mjs" "word1" "word2" 2>/dev/null || node "$HOME/.agora/runtime/miss.mjs" "word1" "word2" 2>/dev/null || echo "Run /agora:setup once to update Agora, then missed words will sync to your flashcards."`
+   Double-quote each word. Only pass plain words: never anything containing `$`, a backtick, or a double quote.
    Relay its one-line result.
 
 ## Style

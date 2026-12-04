@@ -9,6 +9,9 @@
 // finds more than one card it skips the word instead of guessing.
 // Words that aren't in the deck are reported, never added: decks stay curated.
 // Fail-silent like the rest of the runtime: prints one summary line, never throws.
+import fs from "fs";
+import os from "os";
+import path from "path";
 import { deck, Scheduler, loadSrs, saveSrs } from "./store.mjs";
 
 function exact(s) {
@@ -37,9 +40,21 @@ try {
   });
 
   const deckId = deck.id || "deck";
+  // Never overwrite progress we couldn't read: loadSrs returns {} for a corrupt
+  // file, and saving on top of that would wipe the user's whole history.
+  const srsFile = path.join(os.homedir(), ".agora", "srs." + String(deckId).replace(/[^a-zA-Z0-9._-]/g, "_") + ".json");
+  if (fs.existsSync(srsFile)) {
+    let raw;
+    try { raw = JSON.parse(fs.readFileSync(srsFile, "utf8")); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      console.log("Agora: couldn't read your progress file (" + srsFile + "), so nothing was changed.");
+      process.exit(0);
+    }
+  }
   const srs = loadSrs(deckId);
   const now = Date.now();
   const hit = [], notFound = [], ambiguous = [];
+  const seen = {};
 
   words.forEach(function (w) {
     let card = byExact[exact(w)];
@@ -52,6 +67,8 @@ try {
       card = m[0];
     }
     if (!card) { notFound.push(w); return; }
+    if (seen[card.id]) return; // same word twice in one call: demote once
+    seen[card.id] = true;
     const prev = srs[card.id] || {};
     const next = Scheduler.answer(srs[card.id], false, now);
     srs[card.id] = {
