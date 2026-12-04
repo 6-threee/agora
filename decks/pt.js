@@ -6,10 +6,10 @@ var deck = {
   "cards": [
     {
       "id": "pt-0001",
-      "front": "olá",
-      "back": "hi",
-      "example": "Olá, tudo bem?",
-      "exampleEn": "Hi, how are you?"
+      "front": "como estás?",
+      "back": "how are you? (informal)",
+      "example": "Olá, Rita! Como estás?",
+      "exampleEn": "Hi, Rita! How are you?"
     },
     {
       "id": "pt-0002",
@@ -20,9 +20,9 @@ var deck = {
     },
     {
       "id": "pt-0003",
-      "front": "chau",
+      "front": "tchau",
       "back": "bye",
-      "example": "Chau, até logo!",
+      "example": "Tchau, até logo!",
       "exampleEn": "Bye, see you soon!"
     },
     {
@@ -2043,10 +2043,10 @@ var deck = {
     },
     {
       "id": "pt-0292",
-      "front": "o bilhete",
-      "back": "fare / ticket (travel)",
-      "example": "O bilhete de avião foi barato.",
-      "exampleEn": "The plane ticket was cheap."
+      "front": "a tarifa",
+      "back": "fare / rate",
+      "example": "A tarifa do metro subiu este ano.",
+      "exampleEn": "The metro fare went up this year."
     },
     {
       "id": "pt-0293",
