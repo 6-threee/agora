@@ -30,6 +30,7 @@ for status-line mode.)
 - `/agora:deck <language>` — switch language (spanish · french · german · italian · portuguese)
 - `/agora:study` — pop a spaced-repetition review session into its own terminal (recall → reveal → grade)
 - `/agora:pause` / `/agora:resume` — hide/show the cards during deep focus
+- `/agora:tutor` — a short conversation with a tutor that remembers your mistakes, makes you fix them yourself, and sends what you missed to your flashcards. Starts with a level test. Free.
 
 ## Premium decks — Mexican Spanish
 

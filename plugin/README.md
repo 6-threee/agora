@@ -79,7 +79,7 @@ Agora is free and always will be. If it helps you, you can pay what you want
 
 ## Layout
 
-- `commands/` - the `setup`, `wl`, `deck`, `study`, `pause`, `resume` commands
+- `commands/` - the `setup`, `wl`, `deck`, `study`, `pause`, `resume`, `tutor` commands
 - `setup.mjs` - the installer (run by the setup command)
 - `runtime/` - self-contained copy of the deck, scheduler, and terminal scripts
   (regenerate from source with `./sync.sh`)
