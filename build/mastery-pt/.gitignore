@@ -1,3 +1,4 @@
 dist/
 _private/
 vocab_output.json
+data/*.json

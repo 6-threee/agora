@@ -11,14 +11,15 @@ Your decks and any saved tutor history are below (this already ran; don't run it
 ```!
 bun "$HOME/.agora/runtime/deck.mjs" 2>/dev/null || node "$HOME/.agora/runtime/deck.mjs" 2>/dev/null
 echo "--- tutor history ---"
-for d in "$HOME"/.agora/tutor/*/; do [ -d "$d" ] || continue; echo "## $d"; cat "$d/profile.md" 2>/dev/null; tail -n 40 "$d/log.md" 2>/dev/null; done
+find "$HOME/.agora/tutor" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | while read -r d; do echo "## $d"; cat "$d/profile.md" 2>/dev/null; tail -n 40 "$d/log.md" 2>/dev/null; done
+echo "(end of history)"
 ```
 
 User's request: $ARGUMENTS
 
 ## Language and files
 
-- Teach the language of the ACTIVE deck above. If there are no decks, say to run `/agora:setup` first and stop.
+- Teach the language of the ACTIVE deck above (marked with →). If there are no decks, say to run `/agora:setup` first and stop.
 - Keep everything for this learner in `~/.agora/tutor/<lang>/` (lang = the 2-letter code, e.g. `es`):
   - `profile.md`: level, goals, preferences (e.g. "text only"), the variety they want (e.g. Mexican Spanish).
   - `log.md`: one entry per session (format below).
@@ -69,8 +70,8 @@ User's request: $ARGUMENTS
    - Rating: N/5, "their words"
    ```
 6. Add new words to `words.md`.
-7. Send the missed words to their flashcards so the spinner drills them (words not in the deck are just reported):
-   `bun "$HOME/.agora/runtime/miss.mjs" "word1" "word2" 2>/dev/null || node "$HOME/.agora/runtime/miss.mjs" "word1" "word2"`
+7. Send the missed words to their flashcards so the spinner drills them. Pass the dictionary form with its accents (missed "tengo" → "tener"; missed "sí" → "sí", not "si"):
+   `bun "$HOME/.agora/runtime/miss.mjs" "word1" "word2" 2>/dev/null || node "$HOME/.agora/runtime/miss.mjs" "word1" "word2" 2>/dev/null || echo "Run /agora:setup once to update Agora, then missed words will sync to your flashcards."`
    Relay its one-line result.
 
 ## Style
